@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jackson Rader – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, product-designer minimal — lets the work talk.
+   IDEA: an industrial designer's index sheet: small labels, big objects on grey plates.
+   PICTURE: the projects themselves, full-bleed on soft grey tiles; CAD loops play in place.
+   COLOUR and TYPE: white and near-black, one BU red accent; Inter at small sizes, one giant footer.
+   LAYOUT: five-column header strip, two-up case grid, case pages as label/body rows. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#ededed);--mute:light-dark(#8a8a8a,#8d8d8d);--plate:light-dark(#f3f4f7,#1b1c1f);--line:light-dark(#e6e6e6,#2a2a2c);--red:#cc0000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{padding:0 max(2vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1.1fr 1fr 1fr 2fr auto;gap:20px;padding:14px max(2vw,16px) 18px}
+header p{margin:0}
+header .mute{color:var(--mute)}
+header .me{font-size:22px;font-weight:500;letter-spacing:-.01em;line-height:1.15}
+header .role{font-size:17px;line-height:1.3}
+nav{display:flex;gap:28px;justify-content:flex-end}
+nav a{color:var(--mute)}nav a.on{color:var(--ink)}
+.label{color:var(--mute);margin:28px 0 12px;display:flex;justify-content:space-between;gap:16px}
+.label i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 12px}
+.tile{display:block}
+.plate{background:var(--plate);aspect-ratio:4/3;overflow:hidden;position:relative}
+.plate img,.plate video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.plate.fit img,.plate.fit video{object-fit:contain;padding:6%}
+.tile:hover .plate img,.tile:hover .plate video{transform:scale(1.035)}
+.cap{display:flex;justify-content:space-between;gap:12px;padding-top:9px}
+.cap span{color:var(--mute);text-align:right}
+.view{display:none}.view.on{display:block}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:18px max(2vw,16px) 0;overflow:hidden}
+footer .row{display:flex;justify-content:space-between;gap:16px;color:var(--mute);flex-wrap:wrap}
+.giant{white-space:nowrap;font-size:clamp(40px,12.8vw,240px);line-height:.92;letter-spacing:-.045em;margin:40px 0 -0.08em}
+/* case pages */
+.back{display:inline-block;color:var(--mute);margin:24px 0 0}
+.chead{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:28px 0 28px;align-items:end}
+.chead h1{font-weight:500;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+.head{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;display:block;background:var(--plate)}
+footer .links{display:flex;flex-wrap:wrap;gap:22px}
+.meta b{display:block;font-weight:400;color:var(--mute);margin-bottom:3px}
+.hero{background:var(--plate);margin-bottom:12px}
+.hero img,.hero video{width:100%;display:block;max-height:75vh;object-fit:contain}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.row2 figure,.hero{margin:0}
+.row2 .plate{aspect-ratio:4/3}
+.row2 .plate img,.row2 .plate video{object-fit:contain;padding:4%}
+figcaption{color:var(--mute);padding:8px 0 0}
+.blk{display:grid;grid-template-columns:2fr 3fr;gap:20px;padding:44px 0;border-top:1px solid var(--line)}
+.blk h2{font-size:14px;font-weight:400;color:var(--mute);margin:0}
+.blk .body{font-size:17px;line-height:1.55;max-width:66ch}
+.blk .body p{margin:0 0 14px}
+.blk ul{margin:0;padding-left:1.1em}.blk li{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:6px}
+.stat b{display:block;font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.stat span{color:var(--mute);font-size:14px;line-height:1.4;display:block}
+table{border-collapse:collapse;width:100%;max-width:420px;font-size:15px}
+td,th{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.bad{color:var(--red)}
+.next{display:flex;justify-content:space-between;padding:28px 0;border-top:1px solid var(--line);font-size:17px}
+.next span{color:var(--mute);font-size:14px;display:block;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+.blk .tags{padding:0;margin:0}
+@media(max-width:900px){header{grid-template-columns:1fr 1fr auto}header .hs{display:none}.chead{grid-template-columns:1fr}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{grid-template-columns:1fr auto}header .hr{display:none}.grid,.row2{grid-template-columns:1fr}.blk{grid-template-columns:1fr;gap:10px;padding:32px 0}.stats{grid-template-columns:1fr}.giant{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.plate img,.plate video{transition:none}.tile:hover .plate img,.tile:hover .plate video{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="me" href="#work">Jackson Rader</a>
+  <p class="hr role">Mechanical Engineer<br><span class="mute">Boston University '28</span></p>
+  <p class="hs">Contact<br><a class="mute" href="mailto:jrader327@gmail.com">jrader327@gmail.com</a><br><a class="mute" href="https://www.linkedin.com/in/jackson-rader-b03550187">LinkedIn</a></p>
+  <nav><a href="#work" data-nav="work">Work</a><a href="#profile" data-nav="profile">Profile</a></nav>
+</header>
+
+<main class="wrap">
+
+<!-- WORK -->
+<section class="view" id="v-work">
+  <div class="label"><span>Selected cases</span></div>
+  <div class="grid">
+    <a class="tile" href="#whack-a-mole"><div class="plate"><img src="media/wam-proto.jpg" alt="Whack-a-Mole prototype with lit buttons on a moving disk"></div><div class="cap">Adaptive Whack-a-Mole<span>Arduino · 2026</span></div></a>
+    <a class="tile" href="#point-to-point"><div class="plate"><img src="media/p2p-final.jpg" alt="Final IR communication unit with LCD and rotating aimer"></div><div class="cap">Point-to-Point IR Communicator<span>SolidWorks · Arduino</span></div></a>
+    <a class="tile" href="#four-bar-linkage"><div class="plate"><video src="media/linkage.mp4" poster="media/linkage.jpg" muted loop autoplay playsinline></video></div><div class="cap">4-Bar Linkage<span>SolidWorks</span></div></a>
+    <a class="tile" href="#gearbox"><div class="plate"><video src="media/gearbox.mp4" poster="media/gearbox.jpg" muted loop autoplay playsinline></video></div><div class="cap">Motor Gearbox<span>SolidWorks</span></div></a>
+  </div>
+</section>
+
+<!-- WHACK-A-MOLE -->
+<section class="view" id="v-whack-a-mole">
+  <a class="back" href="#work">← Work</a>
+  <div class="chead">
+    <h1>Adaptive Whack-a-Mole</h1>
+    <div class="meta"><div><b>Year</b>Fall 2026</div><div><b>Team</b>4 engineers</div><div><b>Tools</b>Arduino, servo, laser cutting</div></div>
+  </div>
+  <figure class="hero"><img src="media/wam-proto.jpg" alt="Working prototype from above"></figure>
+  <div class="blk"><h2>The problem</h2><div class="body"><p>Most arcade games assume fast hands. We designed a whack-a-mole game for children with motor disabilities: big illuminated targets, forgiving timing at the start, and difficulty that grows with the player instead of against them.</p></div></div>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/wam-top.png" alt="Top view drawing: 220 mm board, 190 mm moving disk, four 30 mm buttons"></div><figcaption>Top view: 220 mm board, Ø190 mm moving disk, four 30 mm arcade buttons</figcaption></figure>
+    <figure><div class="plate"><img src="media/wam-side.png" alt="Side section showing servo connection and USB power bank"></div><figcaption>Section: servo drives the disk, 5 V USB power bank inside</figcaption></figure>
+  </div>
+  <div class="blk"><h2>How it plays</h2><div class="body">
+    <p>A 30-second session lights one random target at a time. The player has 1,500 ms to hit it; the LCD tracks score and misses.</p>
+    <p>Every four correct hits, the response window shortens and the servo starts moving the board, so the game adapts to each player's pace.</p>
+  </div></div>
+  <div class="blk"><h2>Testing</h2><div class="body">
+    <div class="stats">
+      <div class="stat"><b>90%</b><span>Hit registration: 27 of 30 presses, against a 70% target</span></div>
+      <div class="stat"><b>10 min</b><span>Continuous servo oscillation without failure</span></div>
+      <div class="stat"><b>10 min</b><span>LED endurance: 5 min steady, 5 min blinking</span></div>
+    </div>
+  </div></div>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/wam-front.jpg" alt="Prototype front with LCD"></div><figcaption>Prototype housing with score display</figcaption></figure>
+    <figure><div class="plate"><img src="media/wam-frontview.png" alt="Front view drawing with LCD location"></div><figcaption>Front view: button layout and LCD placement</figcaption></figure>
+  </div>
+  <div class="blk"><h2>What I'd change</h2><div class="body"><ul>
+    <li>Buttons took too much force to press within the time window, the opposite of what our users need. Next revision uses lighter-actuation, light-up buttons.</li>
+    <li>Secure the wiring and split the electronics across two circuits.</li>
+    <li>Verify disk clearance and USB power before building the final housing.</li>
+  </ul></div></div>
+  <a class="next" href="#point-to-point"><div><span>Next case</span>Point-to-Point IR Communicator</div><div>→</div></a>
+</section>
+
+<!-- POINT TO POINT -->
+<section class="view" id="v-point-to-point">
+  <a class="back" href="#work">← Work</a>
+  <div class="chead">
+    <h1>Point-to-Point IR Communicator</h1>
+    <div class="meta"><div><b>Year</b>Spring 2026</div><div><b>Team</b>4 engineers</div><div><b>My role</b>CAD and housing lead, project manager</div><div><b>Tools</b>SolidWorks, Arduino, IR, laser cutting, 3D printing</div></div>
+  </div>
+  <figure class="hero"><video src="media/p2p-demo.mp4" poster="media/p2p-final2.jpg" controls playsinline preload="metadata"></video></figure>
+  <div class="blk"><h2>The brief</h2><div class="body"><p>Two units that send typed messages to each other through the air. Each box takes a keyboard, converts the message to binary and transmits it as infrared pulses using on-off keying; the other box decodes it onto an LCD. Either unit can send or receive.</p></div></div>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/p2p-v1-cad.jpg" alt="Version 1 housing CAD drawings"></div><figcaption>Version 1 housing, designed in SolidWorks</figcaption></figure>
+    <figure><div class="plate"><img src="media/p2p-v1-proto.jpg" alt="Version 1 printed prototypes"></div><figcaption>Version 1 printed prototypes</figcaption></figure>
+  </div>
+  <div class="blk"><h2>Where version 1 broke</h2><div class="body">
+    <p>We tested the link at 3 m and swept the angle between units. Inside 10° it was perfect. Past that, it fell off a cliff.</p>
+    <table><thead><tr><th>Angle</th><th class="n">Data received</th></tr></thead><tbody>
+      <tr><td>0°</td><td class="n">100%</td></tr><tr><td>5°</td><td class="n">100%</td></tr><tr><td>10°</td><td class="n">100%</td></tr>
+      <tr><td>15°</td><td class="n bad">0%</td></tr><tr><td>20°</td><td class="n bad">0%</td></tr><tr><td>25°</td><td class="n bad">0%</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="blk"><h2>The redesign</h2><div class="body">
+    <p>A fixed transmitter was too unreliable, so we added a motorized rotating aimer that points the IR transmitter at the receiver. I redesigned the housing around it: a laser-cut finger-joint enclosure with a flush LCD, a printed turret for the aimer, and room to assemble and service the electronics.</p>
+    <p>As project manager I kept the four of us on schedule through the redesign and presented our final demo.</p>
+  </div></div>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/p2p-final2.jpg" alt="Final unit on a desk"></div><figcaption>Final unit: LCD, keyboard input, rotating IR aimer</figcaption></figure>
+    <figure><div class="plate"><video src="media/p2p-presentation.mp4" controls playsinline preload="none" poster="media/p2p-final.jpg"></video></div><figcaption>Full team presentation, 4 min</figcaption></figure>
+  </div>
+  <a class="next" href="#four-bar-linkage"><div><span>Next case</span>4-Bar Linkage</div><div>→</div></a>
+</section>
+
+<!-- LINKAGE -->
+<section class="view" id="v-four-bar-linkage">
+  <a class="back" href="#work">← Work</a>
+  <div class="chead">
+    <h1>4-Bar Linkage</h1>
+    <div class="meta"><div><b>Year</b>Fall 2025</div><div><b>Team</b>Solo</div><div><b>Tools</b>SolidWorks assembly, motion study, drawings</div></div>
+  </div>
+  <figure class="hero"><video src="media/linkage.mp4" poster="media/linkage.jpg" muted loop autoplay playsinline></video></figure>
+  <div class="blk"><h2>The work</h2><div class="body"><p>A crank-rocker four-bar mechanism (base, crank, rocker and coupler links) modeled as a full SolidWorks assembly with mates and a motion study, then documented as a two-sheet engineering drawing with a bill of materials, multiple views and toleranced title block.</p></div></div>
+  <div class="row2">
+    <figure><div class="plate"><img src="media/dwg-1.jpg" alt="Drawing sheet 1"></div><figcaption>Sheet 1 of 2</figcaption></figure>
+    <figure><div class="plate"><img src="media/dwg-2.jpg" alt="Drawing sheet 2"></div><figcaption>Sheet 2 of 2: assembly views</figcaption></figure>
+  </div>
+  <a class="next" href="#gearbox"><div><span>Next case</span>Motor Gearbox</div><div>→</div></a>
+</section>
+
+<!-- GEARBOX -->
+<section class="view" id="v-gearbox">
+  <a class="back" href="#work">← Work</a>
+  <div class="chead">
+    <h1>Motor Gearbox</h1>
+    <div class="meta"><div><b>Year</b>Fall 2025</div><div><b>Team</b>Solo</div><div><b>Tools</b>SolidWorks assembly, motion study</div></div>
+  </div>
+  <figure class="hero"><video src="media/gearbox.mp4" poster="media/gearbox.jpg" muted loop autoplay playsinline></video></figure>
+  <div class="blk"><h2>The work</h2><div class="body"><p>A multi-stage spur gear train driven by a DC motor, modeled and animated in SolidWorks to check meshing, spacing and output motion before anything gets made.</p></div></div>
+  <a class="next" href="#whack-a-mole"><div><span>Next case</span>Adaptive Whack-a-Mole</div><div>→</div></a>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile">
+  <div class="chead" style="margin-top:44px">
+    <h1>Jackson Rader</h1>
+    <div class="meta"><div><b>Studying</b>BS Mechanical Engineering</div><div><b>School</b>Boston University</div><div><b>Graduating</b>May 2028</div><div><b>Based in</b>Boston, MA<br>Fairfield, CT</div></div>
+  </div>
+  <div class="blk"><div><img class="head" src="media/headshot.jpg" alt="Jackson Rader headshot"></div><div class="body">
+    <p>I'm a mechanical engineering junior at Boston University. On projects I usually end up owning the CAD and the management. I design housings and mechanisms, and I'm comfortable across a range of design and prototyping software. When I'm not in the CAD, I keep the team moving and make sure we test against real numbers.</p>
+      </div></div>
+  <div class="blk"><h2>Skills</h2><div class="body"><ul class="tags">
+    <li>SolidWorks</li><li>Assemblies and motion studies</li><li>Engineering drawings</li><li>Arduino prototyping</li><li>Laser cutting</li><li>3D printing</li><li>Testing and validation</li><li>Project management</li><li>Presenting</li>
+  </ul></div></div>
+  <div class="blk"><h2>Contact</h2><div class="body"><p>jrader327@gmail.com<br>(203) 715-6308<br><a href="https://www.linkedin.com/in/jackson-rader-b03550187">linkedin.com/in/jackson-rader-b03550187</a></p></div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="row"><span><span class="dot"></span>&nbsp; 2026 · Mechanical Engineer, Boston University '28</span><span class="links"><a href="mailto:jrader327@gmail.com">jrader327@gmail.com</a><a href="tel:+12037156308">(203) 715-6308</a><a href="https://www.linkedin.com/in/jackson-rader-b03550187">LinkedIn</a><a href="media/Jackson_Rader_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></span></div>
+  <div class="giant">Jackson Rader</div>
+</footer>
+
+<script>
+{
+  const views=['work','profile','whack-a-mole','point-to-point','four-bar-linkage','gearbox'];
+  const show=()=>{
+    const h=location.hash.slice(1);
+    const v=views.includes(h)?h:'work';
+    document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===(v==='profile'?'profile':'work')));
+    document.querySelectorAll('.view:not(.on) video').forEach(x=>{try{x.pause()}catch(e){}});
+    document.querySelectorAll('.view.on video[autoplay]').forEach(x=>{try{x.play().catch(()=>{})}catch(e){}});
+    document.body.dataset.view=v;
+    window.scrollTo(0,0);
+  };
+  window.addEventListener('hashchange',show);
+  show();
+}
+</script>
+</body>
+</html>
